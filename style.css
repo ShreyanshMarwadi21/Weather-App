@@ -1,0 +1,88 @@
+html{
+    font-family: sans-serif;
+}
+/* ***************header******************/
+
+header{
+    height: 150px;
+    background-color: #2c3e50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.input-container{
+    width: 40%;
+    display: flex;
+    align-items: center;
+}
+.search-input{
+    font-size: 1.1rem;
+    outline: none;
+    color: white;
+    background-color: transparent;
+    padding: 1rem 0;
+    border: none;
+    border-bottom: 2px solid white;
+    width: 84%;
+}
+button{
+    background-color: #4facb8;
+    font-size: 1.1rem;
+    border-radius: 1.1rem;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 1rem 2rem;
+}
+button:hover{
+    background-color: #3e9ca6;
+    transform: scale(1.05);
+}
+
+
+/* code for main  */
+
+main{
+     height: calc(100vh - 150px);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: white;
+     background-color: #1f2a33;
+}
+.weather-container{
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    height: 5rem;
+    
+}
+
+.location{
+    font-size: 3rem;
+    margin-bottom: 1.6rem;
+}
+
+.time{
+    margin-right: 1rem;
+}
+
+.Day{
+    margin-right: 1rem;
+}
+
+.condition{
+    text-align: center;
+}
+
+.logo-box{
+    display: flex;
+    align-items: center;
+}
+
+.title-img{
+    height: 150px;
+    position: fixed;
+    left: 0px;
+}
