@@ -3,15 +3,15 @@ const searchBtn = document.querySelector("#search");
 const searchInput = document.querySelector("input");
 
 //event listener
-searchBtn.addEventListener("click",async function (){
+searchBtn.addEventListener("click", async function () {
     //select value
     const location = searchInput.value;
     //check for empty
-    if(location != ""){
+    if (location != "") {
         //data get
         const data = await fetchWeather(location)
         //update data inside my dom
-        if(data != null){
+        if (data != null) {
             updateDOM(data);
         }
         searchInput.value = "";
@@ -25,14 +25,14 @@ const countryElem = document.querySelector(".country");
 const dateElem = document.querySelector(".Date");
 const conditionElem = document.querySelector(".condition");
 
-function updateDOM(data){
+function updateDOM(data) {
     /************************filter required data*******/
     console.log("i will update the dom", data);
     const temp = data.current.temp_c;
     const location = data.location.name;
     const timeData = data.location.localtime;
     const country = data.location.country;
-    const[date,time] = timeData.split(" ");
+    const [date, time] = timeData.split(" ");
     const iconLink = data.current.condition.icon;
     const condition = data.current.condition.text;
     /********************update the dom***********/
@@ -42,21 +42,23 @@ function updateDOM(data){
     countryElem.innerText = country;
     dateElem.innerText = date;
     timeElem.innerText = time;
-    conditionElem.innerText = condition; 
+    conditionElem.innerText = condition;
 }
 
 async function fetchWeather(location) {
 
-    const url = `https://api.weatherapi.com/v1/current.json?key=9fec7235c4224ffb93b131252261501&q=${location}&aqi=no`
+    const API_KEY = "YOUR_API_KEY_HERE";
+    const url = `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${location}&aqi=no`
+
     // fetch -> inbuilt function to get http response from a server
     const response = await fetch(url);
-    if(response.status == 400){
+    if (response.status == 400) {
         alert("location is invalid");
         return null;
-    }else if(response.status == 200){
+    } else if (response.status == 200) {
         const json = await response.json();
         return json;
-    }  
+    }
 }
 
 //  search button -> click -> input get value -> fetchWeather -> update the UI
