@@ -1,1 +1,0 @@
- const API_KEY = "9fec7235c4224ffb93b131252261501";
