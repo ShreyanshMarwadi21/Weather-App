@@ -47,7 +47,6 @@ function updateDOM(data) {
 
 async function fetchWeather(location) {
 
-    const API_KEY = "YOUR_API_KEY_HERE";
     const url = `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${location}&aqi=no`
 
     // fetch -> inbuilt function to get http response from a server
